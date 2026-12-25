@@ -1,0 +1,50 @@
+name: Release Build (Win32 / MSYS2 MINGW32)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    env:
+      MSYS2_ROOT: C:\msys64
+      BUILD_TYPE: Release
+
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+        with:
+          repository: dolan2shiesty/Perfect-World-Windows-Server
+          ref: main
+
+      - name: Setup MSYS2 (MINGW32) + dependencies
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW32
+          update: true
+          install: >-
+            mingw-w64-i686-gcc
+            mingw-w64-i686-cmake
+            mingw-w64-i686-ninja
+            mingw-w64-i686-openssl
+            mingw-w64-i686-pcre2
+            mingw-w64-i686-libiconv
+            mingw-w64-i686-libxml2
+            mingw-w64-i686-sqlite3
+            mingw-w64-i686-zlib
+            mingw-w64-i686-python
+          cache: true
+
+      - name: Build (Release)
+        shell: cmd
+        run: build.bat
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pw-server-win32-release
+          path: build-win32/dist
+          if-no-files-found: error
