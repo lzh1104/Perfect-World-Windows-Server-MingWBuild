@@ -32,7 +32,6 @@ jobs:
             mingw-w64-i686-openssl
             mingw-w64-i686-pcre2
             mingw-w64-i686-libiconv
-            mingw-w64-i686-libxml2
             mingw-w64-i686-sqlite3
             mingw-w64-i686-zlib
             mingw-w64-i686-python
